@@ -1,0 +1,1014 @@
+Python:
+-----------------------------------------------------
+>> Python was developed by Guido Van Rossum.
+>> Python was released in 1989 and first version of python was released in 1991.
+>> Python is High level language, Object Oriented, Interpreted and general-purpose programming language.
+>> Easy to learn.
+-------------------------------------------------------------------------------------
+>> Python is a high level programming language by which we can developed various kind of applications.
+-----------------------------------------------------------------------------------
+>> Types of Applications:
+----------------------------------
+1.CUI- [Command Line user Interface]
+	a). Console based applications ==> CMD(Command Prompt.)
+	>> User Should know each and every command then it interact with your applications.
+
+
+2.GUI-[Graphical User Interface]-
+	>> Desktop applications- [Windows Based Applications]
+	a). An applications that runs with the help Of O.S [Operations system]
+	>> Compatibility Issue: An applications must be compatible with your O.S.
+
+	b). Web Applications: [Django, Flask]
+	>> An applications that runs with the help of web Browser.
+	>> It follows client[Browser] server[Backend] architecture.
+	c). Machine Learning
+	d). Android applications
+	e). AI
+-------------------------------------------------------------------------------------
+Client Server Architecture.
+--------------------------------------------------------
+>> Client sends the request to the server and server respond to the client.
+
+>> 1. Client -------------> request/response ------------------2.Server
+>> Web Browser							Python
+>> Html								WeB-server
+>> CSS	
+>> JS
+>> jQuery
+>> Bootstrap
+>> Angular
+>> React
+--------------------------------------------------------------------------------
+Web-Server- When you installed Django in your PC then it provide you development Server in which you can run all your Django applications.
+----------------------------------------------------------------------------------
+Some example of web-server:
+1). Windows O.S - IIS - [Internet Information Server]	
+2). Linux - Apache, Tomcat, Nginx 
+Some example of Deployment/Hosting Server
+1). Digital Ocean
+2). Python Anywhere
+3). Li node
+4). Heroku
+-------------------------------------------------------------------------------------
+>> Django:
+----------------------------------------------------------
+>> Django is not a programming language, it is a framework to develop web application only.
+>> Django Support MVT[Model, View, Template] architecture.
+------------------------------------------------------------------------------------
+M => Model => [DAL]- [Data Access layer]- [Database related operations-Model Class]
+V=> View => [BAL]-[Business Access Layer]- [Python Logic Building]
+T=> Template- [PLL]-[Presentation Logic Layer]-[Frontend-HTML, CSS,js]
+--------------------------------------------------------------------------------------
+>> How to work with Django Pojects;-
+-----------------------------------------------------------------
+Note:- When you installed any package all packages are installed globally.
+[Global Python Folder]
+1). Project-1
+	>> Python
+	>> pandas
+	>> pillow
+--------------------------
+2). Project-2
+	>> Python
+	>> requests
+	>> djangorestframework + Python, pandas, pillow
+---------------------------------------------------------------------
+3). Project-3
+	>> Python
+	>> Scipy
+	>> numpy
+	>> matplotlib+  python,requests, djangorestframework, pandas, pillow
+---------------------------------------------------------------------------
+Note: 
+	
+	* It means don't work Globally while creating project in Django.
+	>> In Django you have to install all the libraries locally.
+	>> When you install any library locally then it provide isolation of your project.
+---------------------------------------------------------------------------------
+4). Project-4
+	After creating project first of all create VE [Virtual Environment]
+	>> VE provide isolation for your project.
+	>> VE is noting it is just like a folder.
+		>> venv ---> folder name of VE
+		inside the venv folder you will get two things.
+		1). Python
+		2). PIP - Preferred Installer program [Empty- Getting from Global Pyton folder.]
+-----------------------------------------------------------------------------------
+* steps for creating Virtual Environment.
+	1). Create Working director of your project.
+	Create one folder --> batch4PMDjango ---> create another folder--->DemoProject -- Inside it put your all project.
+
+2). Project Name is Project Name-1
+3). Now Create VE-
+	>> Install VE-
+	>> WIN+R => cmd => pip install virtualenv
+	>> check version of VE- virtualenv --version
+	>> command to create VE- 
+	>> virutalenv anyfolderName [venv]
+4). Now Open your project with cmd and run virtualenv command
+5). Now, Activate your virtualenv
+	>> venv\scripts\activate
+6). Now, check wheather your project has connected locally or Globally.
+	>> pip freeze
+7). Now, Deactivate your VE.
+	>> deactivate.
+-----------------------------------------------------------------------------------
+Lecture-2
+-------------------------
+Creating Django Projects:-
+------------------------------------------------------
+Command to create Django project
+1.django-admin startproject projectName
+Now
+2. create VE: virutalenv venv
+3. activate this virtualenv: venv\scripts\activate
+4. Now install Django: pip install Django.
+5. Now run this project: python manage.py run server.
+6. You'll get congratulations message in browser when you follow the URL of development server.
+-------------------------------------------------------------
+>> How to set in terminal with command prompt default profile.
+-------------------------------------------------------------------------
+>> In vs code goto:
+	>> views ---> command palette---> 
+				>> search Terminal: select default profile--> command prompt
+-------------------------------------------------------------------------------------
+>> how to set permanent activated Virtual environment.
+---------------------------------------------------------------------------
+>> In VS code:
+	>> views ---> Command palette-------> Search Python: Select Interpreter ---> Enter Interpreter Path ----> Find ---> Select ---> python.exe
+-------------------------------------------------------------------------------------------
+>> How to open this project in VS code:
+-------------------------------------------------------
+Now Run this Django Server: python manage.py run server: http://127.0.0.1:8000/
+------------------------------------------------------------------------------------------
+In urls.py [Project]
+---------------------------------------------------------
+"""
+URL configuration for DemoProject project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.2/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path
+from django.http import HttpResponse
+
+
+def viewSum(request,a,b):
+    return HttpResponse("<h1>Hello I am calling SUM="+ str(a+b) +"</h1>")
+
+def viewSub(request,a,b):
+    return HttpResponse("<h1>Hello I am Calling Subtract="+str(a-b)+"</h1>")
+
+def viewMult(request,a,b):
+    return HttpResponse("<h1>Hello I am calling Multiplication="+str(a*b)+"</h1>")
+
+def viewDivide(request,x,y):
+    return HttpResponse("<h1>Hello I am calling Division= "+str(x/y)+"</h1>")
+
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('sum/<int:a>/<int:b>/',viewSum),
+    path('sub/<int:a>/<int:b>/',viewSub),
+    path('mult/<int:a>/<int:b>/',viewMult),
+    path('divide/<int:x>/<int:y>/',viewDivide),
+]
+------------------------------------------------------------------------------------------------
+
+>> How to render Templates in Django:-
+--------------------------------------------------------------------
+1). Create one folder name as templates.
+2). Now, inside this folder you can create N number of html file.
+---------------------------------------------------------------------------
+
+Note: To render html files in Django we have one method name as render()
+
+syntax of render method:-
+-------------------------------------------------------------------------
+from Django.shortcuts import render.
+------------------------------------------------------------------------
+In urls.py [project]
+-----------------------------------------------
+def viewHome(request):
+    resp = render(request,"home.html")
+    return resp
+
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('home/',viewHome),  # http://127.0.0.1:8000/home/
+]
+--------------------------------------------------------------------------------------------------------
+In home.html[templates]
+----------------------------------------------------------
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<body>
+    <h1>***This is Home Page***</h1>
+</body>
+</html>
+-----------------------------------------------------------------------------------------------
+
+how to post request to the different buttons
+----------------------------------------------------------------------------------
+
+
+
+-------------------------------------------------------------------------------------------------------------------------------
+steps to create an apps:
+---------------------------------------------------------------------------------------
+1. python manage.py startapp EMS #[employee management system]
+2. Register your app
+3. >> To register an app we go to the settings.py
+
+# Application definition
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    "EMS", # this is your app name here you registered.
+]
+4. URL mapping
+	Inside the project folder
+	>> urls.py
+
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('EMS/',include("EMS.urls")), # http://127.0.0.1:8000/EMS/
+    
+]
+
+>>When you create a new app then you will not get the file urls.py,
+then first inside your app you have to create one file urls.py
+
+and after inside the urls.py files you have to import some path
+
+
+from django.urls imporat path
+
+
+
+urlpatterns = [
+
+]
+
+-----------------------------------------------------------------
+5. after than Refresh your server .
+---------------------------------------------------------------------
+6. Now, you have successfully created one app.
+
+
+-------------------------------------------------------------------------------------------
+DTL: [Django Template language]
+----------------------------------------------
+>> DTL Runs at server side.
+>> DTL is used to change the content of html dynamically.
+--------------------------------------------------------------------------
+Python vs DTL
+
+1.Python used concept of variable.
+but
+1. DTL is also used concept of Variables.
+
+
+2.Python use the concept of DataType.
+but
+2. DTL is no concept of DataType.
+
+
+3. Python used the concept of Operators.
+but
+3.DTL is also used the concept of Operators.
+
+
+4. Python has operators.
+	>> Assignment Operator : [=]
+	>> Arithmetic Operator: [+,-,*,/,//,**,%]
+	>> Membership operator: [in or not in]
+	>> Identity Operator: [is or is not]
+	>> Logical Operator: [AND, OR,NOT]
+	>> Relational Operator/Comparison Operator:
+	
+but
+4.DTL has operator.
+Boolean operators
+== operator
+!= operator
+< operator
+> operator
+<= operator
+>= operator
+in operator
+not in operator
+is operator
+is not operator
+
+
+5. Python used the concept of condition:
+	>> if,elif, else
+but 
+5. DTL also used the concept of conition:
+ 	>> if, elif, else
+
+6. Python used the concept of Loop:
+	>> for in loop: [break and continue]
+	>> while loop: [break and continue]
+
+but 
+6.  DTL also used the concept of loop:
+	>> "for-in" Loop
+
+
+7. Python used the concept of Function:
+	def:: return
+
+but
+7. DTL is used the concept of Tags and Filters.
+	{{tags}} | {% filters %}
+------------------------------------------------------------------------------------------------
+
+syntax:
+
+{% if condition %}
+statement1
+{% else %
+statement 2
+{% endif %
+----------------------------------------------------------------------------------------------	
+
+Database Connectivity in Django
+-------------------------------------------------------------------
+Models	
+------------------------------------------
+>> Models are the special classes i.e used to create table and perform database related operations.
+--------------------------------------------------------------------------------
+Note: To perform connectivity in Django we use ORM [Object Relational Mapping] Model.
+>> No need to learn any databases.
+---------------------------------------------------------------------------------------------
+>> Table: MySQL:-
+-------------------------------------------------------
+create database database;
+show tables;
+list of tables;
+use tables;
+working 
+--------------------------------------------------------------
+syntax:
+------------------
+create table tableName(
+	id int not null, unique, primary_key,
+	columnName1 datatype(size) constraints,
+	columnName2 datatype constraints,
+	columnName3 datatype constraints,
+	columnName4 datatype constraints
+);
+[char, datetime, int, files, images, calaender, ]
+--------------------------------------------------------------------------------
+MVT - [Model View Template]
+
+--------------------------------------------------------
+How to create models classes;-
+-------------------------------------------------------------
+
+Note: all models classes are defined into the base class called Fields.
+-----------------------------------------------------------------------------------
+Fileds:-
+	IntegerField(),
+	CharField(),
+	BooleanField(),
+	EmailField(),
+	DateTimeField(),
+	ImageField(), etc.
+------------------------------------------------------------------------------------------------
+Note: Fields are parent Class and integerField(), CharField(), BooleanField(),EmailField(), DateTimeField(), ImageField() are child classes.
+---------------------------------------------------------------------------------------------------------------
+in models.py [EMS]
+-------------------------------------------------------
+from django.db import models
+
+# Create your models here.
+
+
+class Employee(models.Model):
+    id = models.IntegerField() # number
+    name=models.CharField(max_length=50)
+    age = models.IntegerField()
+    mobileno=models.CharField(max_length=12)
+    address = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+-------------------------------------------------------------------------------------
+Not Run this command in Terminal To generate ORM:-
+----------------------------------------------------------------------
+(venv) D:\Django2029[4PM-6PM]\DemoProject>python manage.py makemigrations
+-----------------------------------------------------------------------------------------
+output on Terminal:-
+-------------------------
+(venv) D:\Django2029[4PM-6PM]\DemoProject>python manage.py makemigrations
+Migrations for 'EMS':
+  EMS\migrations\0001_initial.py
+    + Create model Employee
+----------------------------------------------------------------------------------------
+ORM Query is:-
+---------------------------------------------------------------------------------
+In the migrations folder you will get one file [0001_initial.py]
+---------------------------------------------------------------------------
+# Generated by Django 5.2.8 on 2025-12-10 11:41
+
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+
+    initial = True
+
+    dependencies = [
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            name='Employee',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('name', models.CharField(max_length=50)),
+                ('age', models.IntegerField()),
+                ('mobileno', models.CharField(max_length=12)),
+                ('address', models.CharField(max_length=100)),
+            ],
+        ),
+    ]
+--------------------------------------------------------------------------------------------------
+
+Now you have to perform Migrate command to create table in database.
+--------------------------------------------------------------------------------
+(venv) D:\Django2029[4PM-6PM]\DemoProject>python manage.py migrate
+-------------------------------------------------------------------------------------
+Operations to perform:
+  Apply all migrations: EMS, admin, auth, contenttypes, sessions
+Running migrations:
+  Applying EMS.0001_initial... OK
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+----------------------------------------------------------------------------------------
+Total Tables is created at first time: - 18 by default + 1 user's table.
+--------------------------------------------------------------------------------------------------
+
+sqlite3 database
+-------------------------------------------------------------------
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+-----------------------------------------------------------------------------------
+Models create:
+--------------------------------------------
+applictionname_tableName:- EMS_Employee
+-----------------------------------------------------------------------------------------
+now to view table in database then You have to install SQLite
+------------------------------------------------------------------------
+
+1. https://sqlitebrowser.org/dl/
+
+2. choose: DB Browser for SQLite - Standard installer for 64-bit Windows
+------------------------------------
+-----------------------------------------------------------------------
+Steps to insert data in database [Sqlite3]
+----------------------------------------------------------------------------------
+1. (venv) D:\Django2029[4PM-6PM]\DemoProject>python manage.py shell
+-------------------------------------------------------------------------------------
+then you have to import Django models
+----------------------------------------------------------------------------------
+from appName.models import tableName
+--------------------------------------------------
+2.from EMS.models import Employee
+-----------------------------------------------------------------
+Now, Put data in database
+-------------------------------------------------------
+>>> e1 = Employee()
+>>> e1.name = "Aditya"
+>>> e1.age = 45
+>>> e1.mobileno = "1234567890"
+>>> e1.address = "Texas"
+>>> e1.save()
+
+
+------------------------------------------------------------------------------------------------
+Note: In ORM we have manager object by which we can perform all ORM Query.
+
+In manager [objects] we will get predefined methods to perform all ORM query.
+-------------------------------------------------------------------------------------------------------
+
+integer field()
+charfield(max_length=)
+emailfield()
+datetime()
+Boolean()
+-------------------------------------------------------------------------------------------
+
+Employee.objects  ==> Employee is the model of class object is manager.
+Customer.objects ===> Customer is the model of class object is manager.
+Department.objects ==> Department is the model of the class and object is manager.
+
+a). Create() 
+b). Get()
+c). Filter()
+d). all()
+e). exclude()
+f). delete()
+-------------------------------------------------------------------------------------------------
+
+
+when you run the migrate command --> Database will be created.
+----------------------------------------------------------------------
+appName_modelname
+
+
+------------------------------------------------------------------------------
+a). Create() 
+>>> from EMS.models import Customer
+>>> cus1 = Customer()
+>>> cus1.name = "Priya Bapat"
+>>> cus1.age = 60
+>>> cus1.address = "Lokmanya Nagar"
+>>> cus1.mobileNo = "123456789"
+>>> cus1.salary = 78945.25
+>>> cus1.save()
+>>> 
+>>> 
+>>> Customer.objects.create(name="Ashish Sarule",age=45,address="Akurdi",mobileNo="123654789",salary=78965.25)
+<Customer: Ashish Sarule>
+
+
+
+b). Get()
+>> It retrieve unique record from the table.
+>> It doesn't give duplicate record. (if found duplicate then is shows an Error.)
+Customer.objects.get(colname="value")
+
+
+c).filter(comma separated keyword arguments)
+>> It retrieve multiple records from the table.
+
+
+d). all()
+>> It retrieve all records from the table at a time.
+
+
+e). exclude()
+
+
+
+----------------------------------------------------------------------------------------
+
+filter()
+
+
+lt = less than
+lte = less than or equal to
+
+gt = greater than
+gte = greater than or equal to
+
+exact = equals only.
+-------------------------------------------------------------------------------------------------------
+
+
+
+>>> Customer.objects.get(name="Parjakta Bodhare")
+<Customer: Parjakta Bodhare>
+
+
+>>> Customer.objects.get(name="Ashish Sarule")
+Traceback (most recent call last):
+  File "<console>", line 1, in <module>
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\db\models\query.py", line 638, in get
+    raise self.model.MultipleObjectsReturned(
+    ...<5 lines>...
+    )
+EMS.models.Customer.MultipleObjectsReturned: get() returned more than one Customer -- it returned 2!
+
+
+
+>>> Customer.objects.filter(name="Ashish Sarule")
+<QuerySet [<Customer: Ashish Sarule>, <Customer: Ashish Sarule>]>
+
+
+>>> Customer.objects.filter(name="Parjakta Bodhare")
+<QuerySet [<Customer: Parjakta Bodhare>]>
+
+
+>>>
+>>> 
+>>> Customer.objects.all()                          
+<QuerySet [<Customer: Parjakta Bodhare>, <Customer: Aditya>, <Customer: Ritesh>, <Customer: Anand>, <Customer: Amul>, <Customer: Priya Bapat>, <Customer: Ashish Sarule>, <Customer: Ashish Sarule>]>
+
+>>>
+
+>>> Customer.objects.filter(salary__lt=10000)
+<QuerySet [<Customer: Parjakta Bodhare>, <Customer: Aditya>, <Customer: Ashish Sarule>]>
+
+
+>>> Customer.objects.filter(salary__exact=20000)
+<QuerySet []>
+
+
+>>> Customer.objects.filter(salary__exact=20000.5)
+<QuerySet [<Customer: Ritesh>]>
+
+
+
+>>> Customer.objects.filter(salary__gte=30000)    
+<QuerySet [<Customer: Amul>, <Customer: Priya Bapat>, <Customer: Ashish Sarule>]>
+
+
+
+>>> Customer.objects.filter(salary__lte=30000)
+<QuerySet [<Customer: Parjakta Bodhare>, <Customer: Aditya>, <Customer: Ritesh>, <Customer: Anand>, <Customer: Ashish Sarule>]>
+
+
+>>> Customer.objects.filter(salary__gt=50000) 
+<QuerySet [<Customer: Amul>, <Customer: Priya Bapat>, <Customer: Ashish Sarule>]>
+>>> 
+
+>>> Customer.objects.get(id=8).delete()
+(1, {'EMS.Customer': 1})
+
+
+>>> Customer.objects.exclude(name="Parjakta Bodhare")
+<QuerySet [<Customer: Aditya>, <Customer: Ritesh>, <Customer: Anand>, <Customer: Amul>, <Customer: Priya Bapat>, <Customer: Ashish Sarule>]>
+
+
+
+>>> Customer.objects.all().exclude(name="Anand").exclude(name="Amul")
+<QuerySet [<Customer: Parjakta Bodhare>, <Customer: Aditya>, <Customer: Ritesh>, <Customer: Priya Bapat>, <Customer: Ashish Sarule>]>   
+>>>
+--------------------------------------------------------------------------------------------------
+Relationship between Models:
+-------------------------------------------------------------------
+1. One to One: [One student has one address]
+2. Many to One or One to Many: [Student has Many Course]- student-Course
+3. Many to Many - Course and Payment - [many courses has many payments]
+-------------------------------------------------------------------------------------------
+Adity: Python-15000,[2000,1000,8000], frontend, backend, devops, aws, cybersecurity
+
+SMS [Student Management System]
+-----------------------------------------------------------------------
+
+-------------------------------------------------------------------------------------------------------
+Model form
+-------------------------------------------------------
+>> Model form is very powerful concept in Django.
+>> In Model form very less html you have to write.
+>> It creates all html content dynamically for you.
+---------------------------------------------------------------------------
+
+Model ---> Relationship Between Models --- > ModelForm
+-----------------------------------------------------------------------------
+StudentModel ---------------> Student [ModelForm]
+-------------------------------------------------------------
+Steps to create Model Form
+---------------------------------------------------------------
+1). Right click on your application and create one python file name as forms.py
+--------------------------------------------------------------------------------
+Note:
+Using model form it will perform both client[frontend:Browser] and server side validation.
+----------------------------------
+Validation: It check all the necessary field filled by user is correct or not.
+------------------------------------------------------------------------------------
+Client Side: Which runs at client Machine like Browser: HTML,CSS,JS
+Server Side: Which runs at the server machine like Python, java etc.
+---------------------------------------------------------------------------------------------------------
+
+
+Static vs Media file in Django
+-------------------------------------------------------------------------------
+
+>> It is a collection of css, js, images and fonts.
+-------------------------------------------------------------------------
+In SMS [views.py]  <--------------- create views
+-----------------------------------------------------------
+
+
+url
+---------
+
+
+How to add External CSS,JS and Images in your folder.
+--------------------------------------------------------------------
+1. Right click on your app and Create new folder name as static.
+---------------
+2. Right click on your static folder and create one new folder name as your appName.
+-------------------------------------------------------------------------------
+3. Now right click on your appName and create one new folder name as css now you care add N number of Css file.
+------------------------------
+4. Now right click on your appName and create one new folder name as JS now you care add N number of JS file.
+-------------------------------------
+5. Now right click on your appName and create one new folder name as images now you care add N number of Images file.
+---------------------------------------------------------------------------
+
+Important Notes before work on html Login and Register pages for authentication.
+----------------------------------------------------------------------------------------
+
+Note: To perform Authentication in Django we have predefined Model and Model Forms in which you can perform authentication.
+------------------------------------------------------------------------------------------------
+
+User-To Provide Authentication.
+Group- To provide Authorization.
+Permission-To provide permission to the specific User.
+-------------------------------------------------------------------------------------------------
+
+User - Group [Many To Many]
+1.Group - Many User.
+-----------------------------------------------------------------------------
+User [Predefined Model] -------> User Creation form[You can create SignUP Form]
+------------------------------------------------------------------------------------------------
+Note:
+
+To perform Login in Django we have predefined methods and decorator.
+
+
+form django.contrib.auth inside it we found login, logout, authenticate.
+-------------------------------------------------------------------------------------------------------
+how to import
+
+from Django.contrib.auth import login,logout, authenticate
+------------------------------------------------------------------------------
+
+Admin Customization/ User Group Permission
+------------------------------------------------------------------------------------
+>> In Django We have already admin panel.
+-----------------------------------------------------------------------------------------
+
+Important term
+-------------------------------
+username
+password
+is_superuser
+is_staff
+is_active - True, When account is registered.
+--------------------------------------------------------------------------------------------------
+
+How to create SuperUser
+------------------------------------------------------------------------------------------------
+>> python manage.py create superuser 
+>> 
+
+
+-----------------------------------------------------------------------------------------------
+>>User --> To perform Authentication [To identify the identity of user whether user is valid or not.]
+
+>>Group: To perform Authorization [To give the access or privilege to the user.]
+
+>> Permission.
+----------------------------------------------------------------------------------------
+>> 1 User => Many Group
+>> 2 Group => Many User
+-----------------------------------------------------------------------------------------
+How to give group permission to the user.
+
+------------------------------------------------------------------------------------------------
+User User:
+------------
+username
+password
+group - Models.ManytoManyField(Group, null=True)
+------------------------------------------------------------------------------------
+
+Group
+-------------------
+id = 
+
+name= 
+---------------------------------------------------------------------------------------------------------
+
+
+
+
+
+----------------------------------------------------------------------------------------------------
+REST-API-
+----------------------------------------------
+REST - Representational State Transfer
+API - Application Programming Interface
+
+>> It allows frontend/mobile apps/other server to communicate with backend.
+
+>> Data is usually exchanged in JSON format.
+
+>> API is nothing, Just a function.
+>> API is not a technology nor a framework, It is just a concept i.e to provide to communication having different application or Websites.
+-----------------------------------------------------------------------------------------------
+
+>> Why Django REST Framework [DRF]?
+---------------------------------------------------------------------------------------------
+
+	>> Django alone -> Good for webpages [HTML]
+	>> DRF -> Best for APIs
+	
+		>> Features:
+		>> Serialization
+		>> Authentication & Authorization
+		>> Browsable API
+		>> token/JWT Support
+---------------------------------------------------------------------------------------------------
+>>1. Install Django REST Framework
+
+>> pip install djangorestframework
+
+>> 2. ADD DRF to settings. py
+	INSTALLED_APP = [
+		'django.contrib.admin',
+		'djanog.contrib.auth',
+		'...................',
+		'rest_framework',
+
+---------------------------------------------------------------------------------------
+
+API:-
+
+------------
+1). How to create an api.
+2). How to test api.
+3). How to consume api.
+	python, js, jquery, react, .net...........
+-----------------------------------------------------------------------------------------
+
+1). How to create api?
+-------------------------------
+1). create new app --> demoapi
+	Add one default app -> "rest_framework"
+
+Note: After add install this api in your app using pip install djanogframework.
+--------------------------------------------------------------------------------------------
+>> without install through an error: ModuleNotFoundError: Not module named 'rest_framework'
+
+
+(venv) D:\Django2029[4PM-6PM]\DemoProject>python manage.py runserver
+Watching for file changes with StatReloader
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\core\management\commands\runserver.py", line 124, in inner_run
+    autoreload.raise_last_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\utils\autoreload.py", line 86, in raise_last_exception
+    raise _exception[1]
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\core\management\__init__.py", line 394, in execute
+    autoreload.check_errors(django.setup)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\__init__.py", line 24, in setup    
+    apps.populate(settings.INSTALLED_APPS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\apps\registry.py", line 91, in populate
+    app_config = AppConfig.create(entry)
+  File "D:\Django2029[4PM-6PM]\DemoProject\venv\Lib\site-packages\django\apps\config.py", line 193, in create
+    import_module(entry)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'rest_framework'
+
+--------------------------------------------------------------------------------------------------
+
+>> Create API
+------------------------------------------------------------------
+
+
+
+----------------------------------------------------------------------------------------------
+>> HTTP Methods Summary
+----------------------------------
+Method 		Purpose
+----------------------------------------------
+GET - 		Fetch Data
+POST- 		Create Data
+PUT-		Update whole object
+PATCH-		Partial Update
+DELETE-		Remove Data
+----------------------------------------------------------------------------------------------
+
+>> Status Codes
+----------------------------------------------
+Code		Meaning
+-----------------------------------------------------
+200		OK
+201		Created
+400		Bad Request
+401		Unauthorized
+404		Not Found
+405		Method Not Allowed
+-------------------------------------------------------------------------------------------------
+Authentication Types in DRF
+----------------------------------------
+>> Session Authentication
+>> Token Authentication
+>> JWT Authentication[Most Popular]
+>> OAuth
+----------------------------------------------------------------------------------------------------
+
+API: Works Like CRUD operations
+------------------------------------------
+
+[In API it has decorator to call the api not crud operation but works like a crud operations.]
+---------------------------------------------------------------------------------------
+
+
+C - Create-------api --> POST
+R - Read ------->api --> GET
+U - Update ----->api --> PUT/PATCH
+D - Delete ----->api --> Remo
+---------------------------------------------------------------------------------------
+
+Now TEST Your API
+-------------------------------------------------------------
+>> To test an api we use POSTMAN tool.
+-----------------------------------------------------------------------------------------
+
+>> How to consume API:
+-------------------------------------------------------------
+
+To consume an api we use request Library.
+
+pip install requests
+------------------------------------------------------------------
+
+>> Now: First Install the requests in your global libarary
+----------------------------------------------------------------
+WIN+R ---> pip install requests
+
+
+---------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
